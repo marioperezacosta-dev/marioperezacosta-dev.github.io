@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mario Pérez Acosta · Desarrollador Full Stack</title>
+  <meta name="description" content="Portfolio de Mario Pérez Acosta, desarrollador full stack junior en Sevilla. Java, Spring Boot, React y Angular.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <style>
+    /* =========================================================
+       1. VARIABLES DE TEMA (claro por defecto, oscuro abajo)
+       ========================================================= */
+    :root {
+      --bg: #FBF4F6;
+      --bg-2: #F3E3E8;
+      --glow: rgba(220, 80, 120, .16);
+      --warm: rgba(240, 140, 160, .3);
+      --surface: rgba(255, 255, 255, .75);
+      --surface-solid: #FFFFFF;
+      --border: rgba(42, 15, 24, .1);
+      --ink: #2A0F18;
+      --muted: #7A5A64;
+      --accent: #B4234A;
+      --accent-2: #B8643A;
+      --chip: rgba(42, 15, 24, .05);
+      --ring: rgba(42, 15, 24, .12);
+      --card: rgba(255, 255, 255, .9);
+
+      --display: "Unbounded", "Arial Black", Arial, sans-serif;
+      --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+      color-scheme: light;
+    }
+
+    /* Oscuro: por preferencia del sistema o forzado con el botón */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #130A0E;
+        --bg-2: #23111A;
+        --glow: rgba(255, 110, 150, .2);
+        --warm: rgba(255, 150, 170, .22);
+        --surface: rgba(255, 255, 255, .06);
+        --surface-solid: #22121A;
+        --border: rgba(255, 255, 255, .1);
+        --ink: #F8EEF1;
+        --muted: #BFA3AD;
+        --accent: #FF8FA8;
+        --accent-2: #F5C2A8;
+        --chip: rgba(255, 255, 255, .06);
+        --ring: rgba(255, 255, 255, .09);
+        --card: rgba(36, 18, 26, .88);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #130A0E;
+      --bg-2: #23111A;
+      --glow: rgba(255, 110, 150, .2);
+      --warm: rgba(255, 150, 170, .22);
+      --surface: rgba(255, 255, 255, .06);
+      --surface-solid: #22121A;
+      --border: rgba(255, 255, 255, .1);
+      --ink: #F8EEF1;
+      --muted: #BFA3AD;
+      --accent: #FF8FA8;
+      --accent-2: #F5C2A8;
+      --chip: rgba(255, 255, 255, .06);
+      --ring: rgba(255, 255, 255, .09);
+      --card: rgba(36, 18, 26, .88);
+      color-scheme: dark;
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-snap-type: y proximity;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      z-index: 100;
+      padding: .5rem 1rem;
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .skip:focus { left: 8px; }
+
+    .sprite { display: none; }
+
+    /* =========================================================
+       3. FONDO: sala con suelo circular que gira con el scroll
+       ========================================================= */
+    .room {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      contain: paint;
+      background: radial-gradient(70% 55% at 50% 0%, var(--bg-2), var(--bg) 70%);
+    }
+
+    .room::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -20%;
+      width: 70vw;
+      height: 90vh;
+      transform: translateX(-50%);
+      background: radial-gradient(50% 50% at 50% 50%, var(--glow), transparent 70%);
+      filter: blur(10px);
+    }
+
+    .floor-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: -62vh;
+      width: 150vh;
+      height: 150vh;
+      margin-left: -75vh;
+      perspective: 900px;
+    }
+
+    .floor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      transform: rotateX(74deg);
+      transform-style: preserve-3d;
+    }
+
+    .floor-disc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 58px, var(--ring) 58px 60px),
+        repeating-conic-gradient(from 0deg, var(--ring) 0deg .35deg, transparent .35deg 22.5deg);
+      -webkit-mask: radial-gradient(circle at 50% 50%, #000 30%, transparent 70%);
+      mask: radial-gradient(circle at 50% 50%, #000 30%, transparent 70%);
+    }
+
+    .floor-spot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44%;
+      height: 44%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--warm), transparent 70%);
+    }
+
+    /* =========================================================
+       4. HUD: marca, pestañas, tema, contador y pista
+       ========================================================= */
+    .hud {
+      position: fixed;
+      inset: calc(env(safe-area-inset-top, 0px) + 1.1rem) 1.4rem auto;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      padding: .6rem 1rem;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: .88rem;
+      letter-spacing: .01em;
+      text-decoration: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: .15rem;
+      margin: 0;
+      padding: .3rem;
+      list-style: none;
+    }
+
+    .tabs a {
+      display: block;
+      padding: .42rem .85rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, color .2s;
+    }
+    .tabs a:hover { color: var(--ink); }
+    .tabs a.is-active { background: var(--ink); color: var(--bg); }
+
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-toggle svg { width: 17px; height: 17px; }
+
+    .counter,
+    .hint {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 1.3rem);
+      z-index: 20;
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .counter {
+      left: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .counter-bar {
+      width: 120px;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--border);
+    }
+
+    .counter-bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+
+    .hint {
+      right: 1.4rem;
+      font-size: .8rem;
+      transition: opacity .4s;
+    }
+
+    @media (max-width: 1040px) {
+      .tabs { display: none; }
+    }
+
+    /* =========================================================
+       5. CARRUSEL 3D
+       ========================================================= */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      perspective: 1300px;
+      perspective-origin: 50% 48%;
+    }
+
+    .track {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .station {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .spacer {
+      height: 100vh;
+      height: 100svh;
+      scroll-snap-align: start;
+    }
+
+    /* =========================================================
+       6. TARJETA = VENTANA DE TERMINAL macOS
+       ========================================================= */
+    .card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: min(1000px, 84vw);
+      max-height: 80vh;
+      transform: translate(-50%, -50%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 40px 80px -40px rgba(10, 14, 30, .45);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    /* La portada no es una ventana: solo foto y nombre */
+    .card--bare {
+      width: min(1220px, 94vw);
+      max-height: none;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .term-bar {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px;
+      align-items: center;
+      gap: .8rem;
+      height: 42px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 14px 14px 0 0;
+      background: color-mix(in srgb, var(--ink) 4%, transparent);
+    }
+
+    .term-dots { display: flex; gap: 7px; }
+
+    .term-dots i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+    }
+    .term-dots i:nth-child(1) { background: #FF5F57; }
+    .term-dots i:nth-child(2) { background: #FEBC2E; }
+    .term-dots i:nth-child(3) { background: #28C840; }
+
+    .term-title {
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .term-body {
+      max-height: calc(80vh - 42px);
+      overflow: auto;
+      padding: clamp(1.4rem, 3vw, 2.6rem);
+    }
+
+    .term-cmd {
+      margin: 0 0 1.2rem;
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .term-cmd b { color: var(--accent); font-weight: 500; }
+
+    .term-cursor {
+      display: inline-block;
+      width: .5em;
+      height: 1em;
+      margin-left: .2em;
+      vertical-align: -.12em;
+      background: var(--accent);
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* =========================================================
+       7. COMPONENTES COMUNES
+       ========================================================= */
+    h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      letter-spacing: -.02em;
+      line-height: 1.05;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin: 0 0 1rem;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .kicker i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .desc {
+      max-width: 34rem;
+      margin: .9rem 0 0;
+      color: var(--muted);
+    }
+    .desc--flush { margin: 0; }
+    .desc--gap { margin-bottom: 1.6rem; }
+
+    .row { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .row--end { justify-content: flex-end; }
+
+    .col { display: flex; flex-direction: column; gap: 1rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 46px;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: transform .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 16px; height: 16px; }
+    .btn--primary { background: var(--ink); color: var(--bg); }
+    .btn--outline { background: var(--surface); border: 1px solid var(--border); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+    .tag {
+      padding: .3rem .7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .box {
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--chip);
+    }
+    .box h3 {
+      margin: 0 0 .8rem;
+      font-family: var(--mono);
+      font-size: .76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       8. SECCIONES
+       ========================================================= */
+
+    /* --- Portada --- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      height: min(780px, 84vh);
+    }
+
+    .hero-photo {
+      position: relative;
+      align-self: end;
+      width: min(380px, 28vw);
+      height: 100%;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 16%;
+      width: 150%;
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+    }
+
+    .hero-photo img {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: auto;
+      height: 96%;
+      max-width: none;
+      transform: translateX(-50%);
+      -webkit-mask-image: linear-gradient(#000 80%, transparent 99%);
+      mask-image: linear-gradient(#000 80%, transparent 99%);
+    }
+
+    .hero-word {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(3.4rem, 8vw, 8rem);
+      line-height: .9;
+      letter-spacing: -.05em;
+      color: var(--accent);
+    }
+
+    .hero-side--right { text-align: right; }
+
+    .hero-role {
+      max-width: 19rem;
+      margin: 1.2rem 0 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .hero-name {
+      margin: 1.2rem 0 1rem;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* --- Sobre mí --- */
+    .about {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .lead {
+      margin: 0 0 1rem;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      line-height: 1.3;
+      letter-spacing: -.015em;
+    }
+    .lead span { color: var(--accent); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .6rem;
+      margin: 0;
+    }
+    .facts div {
+      padding: .85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--chip);
+    }
+    .facts dt { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    .facts dd { margin: .15rem 0 0; font-weight: 600; }
+
+    .status { display: inline-flex; align-items: center; gap: .45rem; }
+    .status i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, .18);
+    }
+
+    /* --- Proyectos --- */
+    .project {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.4rem;
+      align-items: start;
+    }
+    .project h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-bottom: 1rem;
+      padding: .32rem .75rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .badge--a { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+    .badge--b { background: color-mix(in srgb, var(--accent-2) 20%, transparent); color: var(--accent-2); }
+
+    .checks {
+      display: grid;
+      gap: .55rem;
+      margin: 1.3rem 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .checks li { display: flex; align-items: flex-start; gap: .65rem; line-height: 1.4; }
+    .checks svg { flex: none; width: 18px; height: 18px; margin-top: .1rem; color: var(--accent); }
+
+    .layers { display: grid; gap: .4rem; }
+    .layer {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .6rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-solid);
+      font-size: .92rem;
+    }
+    .layer b { font-family: var(--mono); font-weight: 500; font-size: .85rem; }
+    .layer span { font-size: .85rem; color: var(--muted); }
+
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .role-card {
+      padding: .9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-solid);
+    }
+    .role-card b { display: block; margin-bottom: .4rem; }
+    .role-card ul { margin: 0; padding-left: 1rem; font-size: .9rem; line-height: 1.6; color: var(--muted); }
+
+    .entities { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .entity {
+      padding: .7rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-solid);
+    }
+    .entity b { display: block; font-family: var(--mono); font-weight: 500; font-size: .84rem; }
+    .entity span { font-size: .78rem; color: var(--muted); }
+
+    /* --- Trayectoria --- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .8rem;
+      margin-top: 1.8rem;
+    }
+    .step {
+      padding: 1.1rem 1.1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--chip);
+    }
+    .step-when {
+      display: inline-block;
+      margin-bottom: .6rem;
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: var(--accent);
+    }
+    .step h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
+    .step-org { margin: .2rem 0 .5rem; font-size: .88rem; color: var(--muted); }
+    .step p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+
+    /* --- Stack --- */
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem;
+      margin-top: 1.6rem;
+    }
+    .stack-group {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--chip);
+    }
+    .stack-group h3 { margin-bottom: .65rem; font-size: .92rem; font-weight: 600; }
+    .stack-group .tag { background: var(--surface-solid); }
+    .stack-group--soft .tag { border-style: dashed; background: transparent; color: var(--muted); }
+
+    /* --- Contacto --- */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.4rem;
+      align-items: center;
+    }
+    .contact h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+
+    .links { margin: 0; padding: 0; list-style: none; }
+    .links li { border-top: 1px solid var(--border); }
+    .links li:last-child { border-bottom: 1px solid var(--border); }
+    .links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 48px;
+      padding: 1rem .2rem;
+      text-decoration: none;
+    }
+    .links span { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+    .links b { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+    .links a:hover b { color: var(--accent); }
+
+    /* =========================================================
+       9. MODO PLANO (móvil o movimiento reducido): sin 3D
+       ========================================================= */
+    html.is-flat { scroll-snap-type: none; }
+
+    .is-flat .stage { position: static; perspective: none; }
+
+    .is-flat .track {
+      position: static;
+      width: auto;
+      height: auto;
+      transform: none !important;
+    }
+
+    .is-flat .station {
+      position: static;
+      max-width: 1100px;
+      margin: 0 auto 1rem;
+      padding: 0 1rem;
+      transform: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .is-flat .station:first-child { padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); }
+    .is-flat .station:last-child { padding-bottom: 2.5rem; }
+
+    .is-flat .card {
+      position: relative;
+      width: 100%;
+      max-height: none;
+      transform: none;
+    }
+
+    .is-flat .term-body { max-height: none; }
+    .is-flat .spacers,
+    .is-flat .hint,
+    .is-flat .counter { display: none; }
+    .is-flat .floor-wrap { bottom: -40vh; }
+
+    /* =========================================================
+       10. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+      }
+      .hero-side { display: contents; }
+      .hero-photo { order: -1; width: 100%; height: 420px; }
+      .hero-side--left .hero-word { order: 1; }
+      .hero-side--right .hero-word { order: 2; margin-top: -.1em; }
+      .hero-role { order: 3; }
+      .hero-name { order: 4; }
+      .hero-side--right .row { order: 5; justify-content: flex-start; }
+      .hero-side--right { text-align: left; }
+
+      .about,
+      .project,
+      .contact { grid-template-columns: 1fr; }
+
+      .timeline,
+      .stack { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .timeline,
+      .stack,
+      .facts,
+      .roles { grid-template-columns: 1fr; }
+
+      .entities { grid-template-columns: 1fr 1fr; }
+      .term-title { font-size: .72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .term-cursor { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#s1">Saltar al contenido</a>
+
+  <!-- Iconos reutilizables -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 20 20">
+      <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <!-- Fondo -->
+  <div class="room" aria-hidden="true">
+    <div class="floor-wrap">
+      <div class="floor" id="floor">
+        <div class="floor-disc"></div>
+        <div class="floor-spot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="hud">
+    <a class="brand pill" href="#s0">Mario Pérez</a>
+    <nav aria-label="Secciones">
+      <ul class="tabs pill" id="tabs"></ul>
+    </nav>
+    <button class="theme-toggle pill" id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="counter" aria-hidden="true">
+    <span id="counter-text">01 / 08</span>
+    <span class="counter-bar"><i id="counter-bar"></i></span>
+  </div>
+  <div class="hint" id="hint" aria-hidden="true">scroll para girar la sala ↓</div>
+
+  <main class="stage">
+    <div class="track" id="track">
+
+      <!-- 01 · Portada -->
+      <section class="station" data-name="Inicio">
+        <div class="card card--bare">
+          <div class="hero">
+            <div class="hero-side hero-side--left">
+              <p class="hero-word" aria-hidden="true">Mario</p>
+              <p class="hero-role">Desarrollador full stack junior. Java y Spring Boot en el backend, React y Angular en el frontend.</p>
+            </div>
+
+            <div class="hero-photo">
+              <img src="img/mario.webp" width="596" height="1134" alt="Retrato de Mario Pérez Acosta">
+            </div>
+
+            <div class="hero-side hero-side--right">
+              <p class="hero-word" aria-hidden="true">Pérez</p>
+              <h1 class="hero-name">Mario Pérez Acosta · Sevilla</h1>
+              <div class="row row--end">
+                <a class="btn btn--primary" href="#s2">Ver proyectos</a>
+                <a class="btn btn--outline" href="#s7">Contactar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Sobre mí -->
+      <section class="station" data-name="Sobre mí">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/sobre-mi — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/sobre-mi % cat sobre-mi.md<span class="term-cursor"></span></p>
+
+            <div class="about">
+              <div>
+                <p class="kicker"><i></i>02 · sobre mí</p>
+                <p class="lead">Desarrollo aplicaciones web <span>de principio a fin</span>: del modelo de datos a la interfaz que usa el cliente.</p>
+                <p class="desc desc--flush">Base sólida en Java y Spring Boot con JPA / Hibernate, Thymeleaf y APIs REST, y experiencia práctica en frontend con React y Angular. He construido una aplicación de gestión para un negocio real y, en mis prácticas en FISEVI, un prototipo en React con datos sanitarios FHIR.</p>
+              </div>
+
+              <dl class="facts">
+                <div><dt>puesto</dt><dd>Full Stack Junior</dd></div>
+                <div><dt>ubicación</dt><dd>Sevilla, España</dd></div>
+                <div><dt>formación</dt><dd>DAM · EQF 5</dd></div>
+                <div><dt>inglés</dt><dd>B1–B2</dd></div>
+                <div><dt>carné</dt><dd>B</dd></div>
+                <div><dt>estado</dt><dd class="status"><i></i>Disponible</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · BalanceaApp -->
+      <section class="station" data-name="BalanceaApp">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/proyectos/balanceaapp — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/proyectos/balanceaapp % cat README.md<span class="term-cursor"></span></p>
+
+            <div class="project">
+              <div>
+                <span class="badge badge--a">Proyecto · Cliente real</span>
+                <h2>BalanceaApp</h2>
+                <p class="desc">Gestión de un negocio de comidas: inventario por lotes, platos y elaboraciones, trazabilidad y contabilidad completa.</p>
+                <ul class="checks">
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lotes con caducidad y salida automática FEFO</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Platos, elaboraciones y trazabilidad</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Plan de cuentas, diario, mayor, balances e IVA</li>
+                </ul>
+                <a class="btn btn--primary" href="https://github.com/marioperezacosta-dev/BalanceaApp" target="_blank" rel="noopener">
+                  Ver en GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+              </div>
+
+              <div class="col">
+                <div class="box">
+                  <h3>arquitectura por capas</h3>
+                  <div class="layers">
+                    <div class="layer"><b>controllers</b><span>web y API REST</span></div>
+                    <div class="layer"><b>services</b><span>lógica de negocio</span></div>
+                    <div class="layer"><b>repositories</b><span>Spring Data JPA</span></div>
+                    <div class="layer"><b>model · dto</b><span>entidades y transferencia</span></div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Java 17</span>
+                  <span class="tag">Spring Boot 3.5</span>
+                  <span class="tag">JPA / Hibernate</span>
+                  <span class="tag">Thymeleaf</span>
+                  <span class="tag">H2</span>
+                  <span class="tag">Lombok</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · HotelManager -->
+      <section class="station" data-name="HotelManager">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/proyectos/hotelmanager — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/proyectos/hotelmanager % cat README.md<span class="term-cursor"></span></p>
+
+            <div class="project">
+              <div>
+                <span class="badge badge--b">Proyecto · Hospedium</span>
+                <h2>HotelManager</h2>
+                <p class="desc">Gestión hotelera con dos roles: el cliente reserva y configura su estancia, y el administrador lo gestiona todo desde un panel.</p>
+                <ul class="checks">
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Validación de fechas, aforo y solapamientos</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Precio en tiempo real y PDF de la reserva</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Login y roles con Spring Security</li>
+                </ul>
+                <a class="btn btn--primary" href="https://github.com/marioperezacosta-dev/HotelManager" target="_blank" rel="noopener">
+                  Ver en GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+              </div>
+
+              <div class="col">
+                <div class="box">
+                  <h3>roles</h3>
+                  <div class="roles">
+                    <div class="role-card">
+                      <b>Cliente</b>
+                      <ul>
+                        <li>Registro y login</li>
+                        <li>Reservar habitación</li>
+                        <li>Servicios extra</li>
+                        <li>Cancelar y PDF</li>
+                      </ul>
+                    </div>
+                    <div class="role-card">
+                      <b>Administrador</b>
+                      <ul>
+                        <li>Clientes</li>
+                        <li>Habitaciones</li>
+                        <li>Reservas y estados</li>
+                        <li>Servicios y planes</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Java 21</span>
+                  <span class="tag">Spring Boot 3</span>
+                  <span class="tag">Spring Security</span>
+                  <span class="tag">JPA</span>
+                  <span class="tag">Thymeleaf</span>
+                  <span class="tag">H2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · ProBalance -->
+      <section class="station" data-name="ProBalance">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/proyectos/probalance — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/proyectos/probalance % cat README.md<span class="term-cursor"></span></p>
+
+            <div class="project">
+              <div>
+                <span class="badge badge--a">Proyecto · Finanzas personales</span>
+                <h2>ProBalance</h2>
+                <p class="desc">Control de finanzas personales: cada usuario registra gastos e ingresos, fija presupuestos y sigue sus metas de ahorro.</p>
+                <ul class="checks">
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Registro, login y panel de resumen</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gastos e ingresos por categorías</li>
+                  <li><svg aria-hidden="true"><use href="#i-check"/></svg>Presupuestos, metas de ahorro y validación</li>
+                </ul>
+                <a class="btn btn--primary" href="https://github.com/rarado270307-rgb/ProBalance" target="_blank" rel="noopener">
+                  Ver en GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+              </div>
+
+              <div class="col">
+                <div class="box">
+                  <h3>modelo de datos</h3>
+                  <div class="entities">
+                    <div class="entity"><b>User</b><span>cuenta</span></div>
+                    <div class="entity"><b>Category</b><span>categorías</span></div>
+                    <div class="entity"><b>Expense</b><span>gastos</span></div>
+                    <div class="entity"><b>Income</b><span>ingresos</span></div>
+                    <div class="entity"><b>Budget</b><span>presupuestos</span></div>
+                    <div class="entity"><b>SavingsGoal</b><span>ahorro</span></div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Java 21</span>
+                  <span class="tag">Spring Boot 3.3</span>
+                  <span class="tag">Spring Security</span>
+                  <span class="tag">Data JPA</span>
+                  <span class="tag">Validation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · Trayectoria -->
+      <section class="station" data-name="Trayectoria">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/trayectoria — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/trayectoria % git log --reverse<span class="term-cursor"></span></p>
+
+            <p class="kicker"><i></i>06 · trayectoria</p>
+            <h2>Experiencia y formación</h2>
+
+            <div class="timeline">
+              <div class="step">
+                <span class="step-when">2025 – 2026</span>
+                <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+                <p class="step-org">Salesianos de San Pedro</p>
+                <p>POO, bases de datos, móvil, interfaces, ERP / CRM y Git.</p>
+              </div>
+              <div class="step">
+                <span class="step-when">10/2025 – 03/2026</span>
+                <h3>Cursos online</h3>
+                <p class="step-org">Formación complementaria</p>
+                <p>Spring Boot, React, TypeScript, JavaScript, PostgreSQL, SQL y Scrum.</p>
+              </div>
+              <div class="step">
+                <span class="step-when">02/2026 – 03/2026</span>
+                <h3>Prácticas de desarrollo</h3>
+                <p class="step-org">FISEVI, Sevilla</p>
+                <p>Prototipo en React para visualizar datos sanitarios FHIR, en equipo con Git.</p>
+              </div>
+              <div class="step">
+                <span class="step-when">desde 04/2026</span>
+                <h3>Camarero</h3>
+                <p class="step-org">La Antojería, Sevilla</p>
+                <p>Atención al cliente y trabajo en equipo bajo presión.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · Stack -->
+      <section class="station" data-name="Stack">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/stack — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/stack % ls -R stack/<span class="term-cursor"></span></p>
+
+            <p class="kicker"><i></i>07 · stack</p>
+            <h2>Con qué trabajo</h2>
+
+            <div class="stack">
+              <div class="stack-group">
+                <h3>Backend</h3>
+                <div class="tags">
+                  <span class="tag">Java</span>
+                  <span class="tag">Spring Boot</span>
+                  <span class="tag">Spring Security</span>
+                  <span class="tag">JPA / Hibernate</span>
+                  <span class="tag">APIs REST</span>
+                  <span class="tag">Python</span>
+                </div>
+              </div>
+              <div class="stack-group">
+                <h3>Frontend</h3>
+                <div class="tags">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">React</span>
+                  <span class="tag">Angular</span>
+                  <span class="tag">HTML5 / CSS3</span>
+                  <span class="tag">Thymeleaf</span>
+                </div>
+              </div>
+              <div class="stack-group">
+                <h3>Bases de datos</h3>
+                <div class="tags">
+                  <span class="tag">SQL</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">H2</span>
+                </div>
+              </div>
+              <div class="stack-group">
+                <h3>Móvil</h3>
+                <div class="tags">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">Dart</span>
+                </div>
+              </div>
+              <div class="stack-group">
+                <h3>Herramientas</h3>
+                <div class="tags">
+                  <span class="tag">Git / GitHub</span>
+                  <span class="tag">Maven</span>
+                  <span class="tag">Postman</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="stack-group stack-group--soft">
+                <h3>Con nociones</h3>
+                <div class="tags">
+                  <span class="tag">Docker</span>
+                  <span class="tag">Kotlin / Android</span>
+                  <span class="tag">Scrum</span>
+                  <span class="tag">FHIR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 · Contacto -->
+      <section class="station" data-name="Contacto">
+        <div class="card">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">mario@sevilla: ~/contacto — zsh</span>
+            <span></span>
+          </div>
+          <div class="term-body">
+            <p class="term-cmd" aria-hidden="true"><b>mario@sevilla</b> ~/contacto % ./contactar.sh<span class="term-cursor"></span></p>
+
+            <div class="contact">
+              <div>
+                <p class="kicker"><i></i>08 · contacto</p>
+                <h2>¿Hablamos?</h2>
+                <p class="desc desc--gap">Busco mi primer puesto como desarrollador. Si tienes una oportunidad, escríbeme.</p>
+                <div class="row">
+                  <a class="btn btn--primary" href="mailto:marioperezacosta2007@gmail.com?subject=Oportunidad%20de%20desarrollo">Enviar correo</a>
+                  <a class="btn btn--outline" href="tel:+34611199175">Llamar</a>
+                </div>
+              </div>
+
+              <ul class="links">
+                <li><a href="mailto:marioperezacosta2007@gmail.com"><span>email</span><b>marioperezacosta2007@gmail.com</b></a></li>
+                <li><a href="tel:+34611199175"><span>teléfono</span><b>+34 611 199 175</b></a></li>
+                <li><a href="https://github.com/marioperezacosta-dev" target="_blank" rel="noopener"><span>github</span><b>marioperezacosta-dev</b></a></li>
+                <li><a href="https://www.linkedin.com/in/mario-perez-acosta-0271153a0/" target="_blank" rel="noopener"><span>linkedin</span><b>mario-perez-acosta</b></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Espaciadores: dan altura a la página para que el scroll mueva el carrusel -->
+  <div class="spacers" id="spacers" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const root = document.documentElement;
+
+      /* ---------- Tema claro / oscuro ---------- */
+      const THEME_KEY = 'theme';
+
+      function readTheme() {
+        try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+      }
+
+      function saveTheme(value) {
+        try { localStorage.setItem(THEME_KEY, value); } catch (e) { /* sin almacenamiento */ }
+      }
+
+      const savedTheme = readTheme();
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        root.setAttribute('data-theme', savedTheme);
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        const current = root.getAttribute('data-theme') || (systemDark ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+
+      /* ---------- Elementos ---------- */
+      const stations = Array.from(document.querySelectorAll('.station'));
+      const total = stations.length;
+      const spacers = document.getElementById('spacers');
+      const tabs = document.getElementById('tabs');
+      const floor = document.getElementById('floor');
+      const counterBar = document.getElementById('counter-bar');
+      const counterText = document.getElementById('counter-text');
+      const hint = document.getElementById('hint');
+
+      /* Un espaciador y una pestaña por sección */
+      stations.forEach((station, i) => {
+        const spacer = document.createElement('div');
+        spacer.className = 'spacer';
+        spacer.id = 's' + i;
+        spacers.appendChild(spacer);
+
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#s' + i;
+        link.textContent = station.dataset.name;
+        item.appendChild(link);
+        tabs.appendChild(item);
+      });
+
+      const tabLinks = Array.from(tabs.querySelectorAll('a'));
+
+      /* ---------- Estado del carrusel ---------- */
+      const flatQuery = matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)');
+      let isFlat = false;
+      let position = 0;   // posición actual (animada)
+      let target = 0;     // posición a la que se dirige
+      let frameId = null;
+      let lastTime = 0;
+      let activeIndex = -1;
+
+      const pad = n => String(n).padStart(2, '0');
+
+      function scrollProgress() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      }
+
+      function setActive(index) {
+        if (index === activeIndex) return;
+        activeIndex = index;
+        tabLinks.forEach((link, k) => link.classList.toggle('is-active', k === index));
+        counterText.textContent = pad(index + 1) + ' / ' + pad(total);
+        hint.style.opacity = index === 0 ? 1 : 0;
+      }
+
+      /* Coloca cada sección en el arco 3D según su distancia a la actual */
+      function render() {
+        const spacing = Math.min(innerWidth * 0.9, 1320);
+
+        stations.forEach((station, i) => {
+          const offset = i - position;
+          const distance = Math.abs(offset);
+
+          const x = offset * spacing;
+          const z = -distance * 520;
+          const rotateY = -offset * 34;
+
+          station.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg)`;
+          station.style.opacity = Math.max(0, 1 - distance * 0.78).toFixed(3);
+          station.style.visibility = distance > 1.7 ? 'hidden' : 'visible';
+          station.style.pointerEvents = distance < 0.45 ? 'auto' : 'none';
+          station.style.zIndex = String(100 - Math.round(distance * 10));
+        });
+
+        floor.style.transform = `rotateX(74deg) rotateZ(${(-position * 45).toFixed(2)}deg)`;
+        counterBar.style.transform = `scaleX(${(position / (total - 1)).toFixed(4)})`;
+        setActive(Math.round(position));
+      }
+
+      /* Interpolación suave hacia el objetivo */
+      function animate(now) {
+        const dt = lastTime ? Math.min(0.1, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+        position += (target - position) * (1 - Math.exp(-dt * 7));
+
+        if (Math.abs(target - position) < 0.0005) {
+          position = target;
+          render();
+          frameId = null;
+          lastTime = 0;
+          return;
+        }
+
+        render();
+        frameId = requestAnimationFrame(animate);
+      }
+
+      function onScroll() {
+        if (isFlat) return;
+        target = scrollProgress() * (total - 1);
+        if (!frameId) frameId = requestAnimationFrame(animate);
+      }
+
+      /* Cambia entre carrusel 3D y lista plana */
+      function updateMode() {
+        isFlat = flatQuery.matches;
+        root.classList.toggle('is-flat', isFlat);
+
+        if (isFlat) {
+          stations.forEach(station => {
+            station.style.transform = '';
+            station.style.opacity = '';
+            station.style.visibility = '';
+            station.style.pointerEvents = '';
+          });
+        } else {
+          target = scrollProgress() * (total - 1);
+          position = target;
+          render();
+        }
+      }
+
+      /* ---------- Eventos ---------- */
+
+      // En modo plano, los enlaces #sN llevan directamente a su sección
+      document.addEventListener('click', event => {
+        const link = event.target.closest && event.target.closest('a[href^="#s"]');
+        if (!link || !isFlat) return;
+        event.preventDefault();
+        const index = Number(link.getAttribute('href').slice(2));
+        stations[index].scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Navegación con teclado: si el foco entra en otra sección, gira hasta ella
+      document.addEventListener('focusin', event => {
+        if (isFlat) return;
+        const station = event.target.closest && event.target.closest('.station');
+        if (!station) return;
+        const index = stations.indexOf(station);
+        if (index !== Math.round(target)) {
+          document.getElementById('s' + index).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => { if (!isFlat) render(); });
+
+      if (flatQuery.addEventListener) flatQuery.addEventListener('change', updateMode);
+      else flatQuery.addListener(updateMode);
+
+      updateMode();
+    })();
+  </script>
+</body>
+</html>
