@@ -1218,7 +1218,7 @@
                 <p class="h3word" aria-hidden="true">Pérez</p>
                 <h1 class="h3name">Mario Pérez Acosta · Sevilla</h1>
                 <div class="row" style="justify-content: flex-end">
-                  <a class="btn pri" id="cv" href="cv-mario-perez-acosta.pdf" download="CV-Mario-Perez-Acosta.pdf"
+                  <a class="btn pri" href="cv-mario-perez-acosta.pdf" download="CV-Mario-Perez-Acosta.pdf"
                     ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg
                     >Descargar CV</a
@@ -1679,38 +1679,6 @@
           } catch (e) {}
         });
 
-        var dl = null,
-          cvBlob = null,
-          cvBtn = document.getElementById("cv");
-        if (window.claude && claude.use) {
-          claude.use("downloads").then(function (d) {
-            dl = d;
-            if (d)
-              fetch(cvBtn.getAttribute("href"))
-                .then(function (r) {
-                  return r.ok ? r.blob() : null;
-                })
-                .then(function (b) {
-                  cvBlob = b;
-                })
-                .catch(function () {});
-          });
-        }
-        cvBtn.addEventListener("click", function (e) {
-          if (!dl) return;
-          e.preventDefault();
-          var go = function (b) {
-            dl.save({ filename: "CV-Mario-Perez-Acosta.pdf", data: b }).catch(function () {});
-          };
-          if (cvBlob) go(cvBlob);
-          else
-            fetch(cvBtn.getAttribute("href"))
-              .then(function (r) {
-                return r.blob();
-              })
-              .then(go)
-              .catch(function () {});
-        });
         var MAIL = "marioperezacosta2007@gmail.com",
           copied = document.getElementById("copied");
         document.getElementById("copy").addEventListener("click", function () {
