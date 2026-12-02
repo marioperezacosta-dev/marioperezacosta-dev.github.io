@@ -17,7 +17,17 @@
       property="og:description"
       content="Desarrollador full stack junior en Sevilla. Java y Spring Boot en backend, React y Angular en frontend."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://marioperezacosta-dev.github.io/" />
+    <meta property="og:image" content="https://marioperezacosta-dev.github.io/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mario Pérez Acosta, desarrollador full stack junior en Sevilla" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://marioperezacosta-dev.github.io/img/og-image.jpg" />
+    <link rel="canonical" href="https://marioperezacosta-dev.github.io/" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="twitter:title" content="Mario Pérez Acosta · Desarrollador Full Stack" />
     <meta
       name="twitter:description"
@@ -402,6 +412,16 @@
       .btn.pri {
         background: var(--ink);
         color: var(--bg);
+      }
+      .demo-note {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .demo-note b {
+        color: var(--ink);
+        font-weight: 500;
       }
       .btn.out {
         border: 1px solid var(--border);
@@ -1415,8 +1435,18 @@
                       ><b>Acceso seguro por roles</b> (cliente y admin) con Spring Security
                     </li>
                   </ul>
+                  <div class="row">
                   <a
                     class="btn pri"
+                    href="https://hotelmanager-04n8.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                    >Ver demo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17L17 7M8 7h9v9" /></svg
+                  ></a>
+                  <a
+                    class="btn out"
                     href="https://github.com/marioperezacosta-dev/HotelManager"
                     target="_blank"
                     rel="noopener"
@@ -1424,6 +1454,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M7 17L17 7M8 7h9v9" /></svg
                   ></a>
+                  </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 1rem">
                   <div class="box">
@@ -1450,10 +1481,11 @@
                     </div>
                   </div>
                   <div class="tags">
-                    <span class="tag">Java 21</span><span class="tag">Spring Boot 3</span
+                    <span class="tag">Java 21</span><span class="tag">Spring Boot 4</span
                     ><span class="tag">Spring Security</span><span class="tag">JPA</span
                     ><span class="tag">Thymeleaf</span><span class="tag">H2</span>
                   </div>
+                  <p class="demo-note">Demo: <b>admin / admin</b> · <b>user / user</b>. Puede tardar ~1 min en arrancar.</p>
                 </div>
               </div>
             </div>
