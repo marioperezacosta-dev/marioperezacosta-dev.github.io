@@ -975,7 +975,7 @@
       .flat #st0 {
         padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
       }
-      .flat #st7 {
+      .flat #st5 {
         padding-bottom: 2.5rem;
       }
       .flat .card {
@@ -1215,6 +1215,77 @@
           font-size: 0.72rem;
         }
       }
+
+      /* ---------- PESTAÑAS DE PROYECTOS ---------- */
+      .ptabs {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        min-width: 0;
+      }
+      .ptabs::-webkit-scrollbar {
+        display: none;
+      }
+      .ptab {
+        flex: none;
+        font: 500 0.78rem var(--mono);
+        color: var(--muted);
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 0.35rem 0.75rem;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .ptab:hover {
+        color: var(--ink);
+      }
+      .ptab[aria-selected="true"] {
+        color: var(--ink);
+        background: var(--surface-solid);
+        border-color: var(--border);
+      }
+      /* Todos los paneles en la misma celda: la tarjeta mide lo que el más alto */
+      .ptbody {
+        display: grid;
+      }
+      .ppanel {
+        grid-area: 1 / 1;
+        min-width: 0;
+      }
+      .ppanel.off {
+        visibility: hidden;
+      }
+      .ppanel:not(.off) {
+        animation: pfade 0.3s ease;
+      }
+      @keyframes pfade {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ppanel:not(.off) {
+          animation: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .tbar.has-tabs {
+          grid-template-columns: auto 1fr;
+        }
+        .tbar.has-tabs > span:last-child {
+          display: none;
+        }
+        .ptabs {
+          -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, #000 85%, transparent);
+        }
+      }
     </style>
   </head>
   <body>
@@ -1240,7 +1311,7 @@
       </button>
     </header>
     <div class="counter" aria-hidden="true">
-      <span id="count">01 / 08</span><span class="bar"><i id="bar"></i></span>
+      <span id="count">01 / 06</span><span class="bar"><i id="bar"></i></span>
     </div>
     <div class="hint" id="hint" aria-hidden="true">scroll para girar la sala ↓</div>
 
@@ -1271,7 +1342,7 @@
                     ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg
                     >Descargar CV</a
-                  ><a class="btn out" href="#s7">Contactar</a>
+                  ><a class="btn out" href="#s5">Contactar</a>
                 </div>
               </div>
             </div>
@@ -1334,216 +1405,265 @@
           </div>
         </section>
 
-        <section class="station" id="st2" data-name="BalanceaApp">
+        <section class="station" id="st2" data-name="Proyectos">
           <div class="card">
-            <div class="tbar" aria-hidden="true">
-              <span class="dots"><i></i><i></i><i></i></span
-              ><span class="ttl">mario@sevilla: ~/proyectos/balanceaapp — zsh</span><span></span>
-            </div>
-            <div class="tbody">
-              <p class="cmd" aria-hidden="true">
-                <b>mario@sevilla</b> ~/proyectos/balanceaapp % cat README.md<span class="cur"></span>
-              </p>
-              <div class="proj">
-                <div>
-                  <span class="badge a">Proyecto · Cliente real</span>
-                  <h2>BalanceaApp</h2>
-                  <p class="desc">
-                    Gestión de un negocio de comidas: inventario por lotes, platos y elaboraciones, trazabilidad y
-                    contabilidad completa.
-                  </p>
-                  <ul class="checks">
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      >Prioriza lo que caduca antes con <b>salida automática FEFO</b> por lotes
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Trazabilidad</b> de cada plato, de la elaboración al lote
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Contabilidad completa</b> en la misma app: diario, mayor, balances, IVA y facturas
-                    </li>
-                  </ul>
-                  <a
-                    class="btn pri"
-                    href="https://github.com/marioperezacosta-dev/BalanceaApp"
-                    target="_blank"
-                    rel="noopener"
-                    >Ver en GitHub
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M8 7h9v9" /></svg
-                  ></a>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 1rem">
-                  <div class="box">
-                    <h3>arquitectura por capas</h3>
-                    <div class="layers">
-                      <div class="layer"><b>controllers</b><span>web y API REST</span></div>
-                      <div class="layer"><b>services</b><span>lógica de negocio</span></div>
-                      <div class="layer"><b>repositories</b><span>Spring Data JPA</span></div>
-                      <div class="layer"><b>model · dto</b><span>9 entidades JPA</span></div>
-                    </div>
-                  </div>
-                  <div class="tags">
-                    <span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span
-                    ><span class="tag">JPA / Hibernate</span><span class="tag">Thymeleaf</span
-                    ><span class="tag">H2</span><span class="tag">Lombok</span>
-                  </div>
-                </div>
+            <div class="tbar has-tabs">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="ptabs" role="tablist" aria-label="Proyectos">
+                <button class="ptab" type="button" role="tab" id="pt-balanceaapp" aria-controls="pp-balanceaapp" aria-selected="true">BalanceaApp</button>
+                <button class="ptab" type="button" role="tab" id="pt-hotelmanager" aria-controls="pp-hotelmanager" aria-selected="false" tabindex="-1">HotelManager</button>
+                <button class="ptab" type="button" role="tab" id="pt-probalance" aria-controls="pp-probalance" aria-selected="false" tabindex="-1">ProBalance</button>
+                <button class="ptab" type="button" role="tab" id="pt-gestionrecetas" aria-controls="pp-gestionrecetas" aria-selected="false" tabindex="-1">GestionRecetas</button>
               </div>
+              <span></span>
             </div>
-          </div>
-        </section>
-
-        <section class="station" id="st3" data-name="HotelManager">
-          <div class="card">
-            <div class="tbar" aria-hidden="true">
-              <span class="dots"><i></i><i></i><i></i></span
-              ><span class="ttl">mario@sevilla: ~/proyectos/hotelmanager — zsh</span><span></span>
-            </div>
-            <div class="tbody">
-              <p class="cmd" aria-hidden="true">
-                <b>mario@sevilla</b> ~/proyectos/hotelmanager % cat README.md<span class="cur"></span>
-              </p>
-              <div class="proj">
-                <div>
-                  <span class="badge b">Proyecto · Hospedium</span>
-                  <h2>HotelManager</h2>
-                  <p class="desc">
-                    Gestión hotelera con dos roles: el cliente reserva y configura su estancia, y el administrador lo
-                    gestiona todo desde un panel.
-                  </p>
-                  <ul class="checks">
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Evita reservas solapadas</b> validando fechas y aforo
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Precio en tiempo real</b> y justificante PDF de cada reserva
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Acceso seguro por roles</b> (cliente y admin) con Spring Security
-                    </li>
-                  </ul>
-                  <div class="row">
-                  <a
-                    class="btn pri"
-                    href="https://hotelmanager-04n8.onrender.com"
-                    target="_blank"
-                    rel="noopener"
-                    >Ver demo
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M8 7h9v9" /></svg
-                  ></a>
-                  <a
-                    class="btn out"
-                    href="https://github.com/marioperezacosta-dev/HotelManager"
-                    target="_blank"
-                    rel="noopener"
-                    >Ver en GitHub
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M8 7h9v9" /></svg
-                  ></a>
+            <div class="tbody ptbody">
+              <div class="ppanel" role="tabpanel" id="pp-balanceaapp" aria-labelledby="pt-balanceaapp">
+                <p class="cmd" aria-hidden="true">
+                  <b>mario@sevilla</b> ~/proyectos/balanceaapp % cat README.md<span class="cur"></span>
+                </p>
+                <div class="proj">
+                  <div>
+                    <span class="badge a">Proyecto · Cliente real</span>
+                    <h2>BalanceaApp</h2>
+                    <p class="desc">
+                      Gestión de un negocio de comidas: inventario por lotes, platos y elaboraciones, trazabilidad y
+                      contabilidad completa.
+                    </p>
+                    <ul class="checks">
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span>Prioriza lo que caduca antes con <b>salida automática FEFO</b> por lotes</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Trazabilidad</b> de cada plato, de la elaboración al lote</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Contabilidad completa</b> en la misma app: diario, mayor, balances, IVA y facturas</span>
+                      </li>
+                    </ul>
+                    <a
+                      class="btn pri"
+                      href="https://github.com/marioperezacosta-dev/BalanceaApp"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver en GitHub
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M8 7h9v9" /></svg
+                    ></a>
                   </div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 1rem">
-                  <div class="box">
-                    <h3>roles</h3>
-                    <div class="roles">
-                      <div class="rolec">
-                        <b>Cliente</b>
-                        <ul>
-                          <li>Registro y login</li>
-                          <li>Reservar habitación</li>
-                          <li>Servicios extra</li>
-                          <li>Cancelar y PDF</li>
-                        </ul>
-                      </div>
-                      <div class="rolec">
-                        <b>Administrador</b>
-                        <ul>
-                          <li>Clientes</li>
-                          <li>Habitaciones</li>
-                          <li>Reservas y estados</li>
-                          <li>Servicios y planes</li>
-                        </ul>
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="box">
+                      <h3>arquitectura por capas</h3>
+                      <div class="layers">
+                        <div class="layer"><b>controllers</b><span>web y API REST</span></div>
+                        <div class="layer"><b>services</b><span>lógica de negocio</span></div>
+                        <div class="layer"><b>repositories</b><span>Spring Data JPA</span></div>
+                        <div class="layer"><b>model · dto</b><span>9 entidades JPA</span></div>
                       </div>
                     </div>
-                  </div>
-                  <div class="tags">
-                    <span class="tag">Java 21</span><span class="tag">Spring Boot 4</span
-                    ><span class="tag">Spring Security</span><span class="tag">JPA</span
-                    ><span class="tag">Thymeleaf</span><span class="tag">H2</span>
-                  </div>
-                  <p class="demo-note">Demo: <b>admin / admin</b> · <b>user / user</b>. Puede tardar ~1 min en arrancar.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="station" id="st4" data-name="ProBalance">
-          <div class="card">
-            <div class="tbar" aria-hidden="true">
-              <span class="dots"><i></i><i></i><i></i></span
-              ><span class="ttl">mario@sevilla: ~/proyectos/probalance — zsh</span><span></span>
-            </div>
-            <div class="tbody">
-              <p class="cmd" aria-hidden="true">
-                <b>mario@sevilla</b> ~/proyectos/probalance % cat README.md<span class="cur"></span>
-              </p>
-              <div class="proj">
-                <div>
-                  <span class="badge a">Proyecto en equipo · Finanzas personales</span>
-                  <h2>ProBalance</h2>
-                  <p class="desc">
-                    Control de finanzas personales: cada usuario registra gastos e ingresos, fija presupuestos y sigue
-                    sus metas de ahorro.
-                  </p>
-                  <ul class="checks">
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Visión del mes de un vistazo</b> en el panel de resumen
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      >Gastos e ingresos <b>organizados por categorías</b>
-                    </li>
-                    <li>
-                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                      ><b>Presupuestos y metas de ahorro</b> con validación de datos
-                    </li>
-                  </ul>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 1rem">
-                  <div class="box">
-                    <h3>modelo de datos</h3>
-                    <div class="ents">
-                      <div class="ent"><b>User</b><span>cuenta</span></div>
-                      <div class="ent"><b>Category</b><span>categorías</span></div>
-                      <div class="ent"><b>Expense</b><span>gastos</span></div>
-                      <div class="ent"><b>Income</b><span>ingresos</span></div>
-                      <div class="ent"><b>Budget</b><span>presupuestos</span></div>
-                      <div class="ent"><b>SavingsGoal</b><span>ahorro</span></div>
+                    <div class="tags">
+                      <span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span
+                      ><span class="tag">JPA / Hibernate</span><span class="tag">Thymeleaf</span
+                      ><span class="tag">H2</span><span class="tag">Lombok</span>
                     </div>
                   </div>
-                  <div class="tags">
-                    <span class="tag">Java 21</span><span class="tag">Spring Boot 3.3</span
-                    ><span class="tag">Spring Security</span><span class="tag">Data JPA</span
-                    ><span class="tag">Validation</span>
+                </div>
+              </div>
+              <div class="ppanel off" role="tabpanel" id="pp-hotelmanager" aria-labelledby="pt-hotelmanager">
+                <p class="cmd" aria-hidden="true">
+                  <b>mario@sevilla</b> ~/proyectos/hotelmanager % cat README.md<span class="cur"></span>
+                </p>
+                <div class="proj">
+                  <div>
+                    <span class="badge b">Proyecto · Hospedium</span>
+                    <h2>HotelManager</h2>
+                    <p class="desc">
+                      Gestión hotelera con dos roles: el cliente reserva y configura su estancia, y el administrador lo
+                      gestiona todo desde un panel.
+                    </p>
+                    <ul class="checks">
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Evita reservas solapadas</b> validando fechas y aforo</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Precio en tiempo real</b> y justificante PDF de cada reserva</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Acceso seguro por roles</b> (cliente y admin) con Spring Security</span>
+                      </li>
+                    </ul>
+                    <div class="row">
+                    <a
+                      class="btn pri"
+                      href="https://hotelmanager-04n8.onrender.com"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver demo
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M8 7h9v9" /></svg
+                    ></a>
+                    <a
+                      class="btn out"
+                      href="https://github.com/marioperezacosta-dev/HotelManager"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver en GitHub
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M8 7h9v9" /></svg
+                    ></a>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="box">
+                      <h3>roles</h3>
+                      <div class="roles">
+                        <div class="rolec">
+                          <b>Cliente</b>
+                          <ul>
+                            <li>Registro y login</li>
+                            <li>Reservar habitación</li>
+                            <li>Servicios extra</li>
+                            <li>Cancelar y PDF</li>
+                          </ul>
+                        </div>
+                        <div class="rolec">
+                          <b>Administrador</b>
+                          <ul>
+                            <li>Clientes</li>
+                            <li>Habitaciones</li>
+                            <li>Reservas y estados</li>
+                            <li>Servicios y planes</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tags">
+                      <span class="tag">Java 21</span><span class="tag">Spring Boot 4</span
+                      ><span class="tag">Spring Security</span><span class="tag">JPA</span
+                      ><span class="tag">Thymeleaf</span><span class="tag">H2</span>
+                    </div>
+                    <p class="demo-note">Demo: <b>admin / admin</b> · <b>user / user</b>. Puede tardar ~1 min en arrancar.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="ppanel off" role="tabpanel" id="pp-probalance" aria-labelledby="pt-probalance">
+                <p class="cmd" aria-hidden="true">
+                  <b>mario@sevilla</b> ~/proyectos/probalance % cat README.md<span class="cur"></span>
+                </p>
+                <div class="proj">
+                  <div>
+                    <span class="badge a">Proyecto en equipo · Finanzas personales</span>
+                    <h2>ProBalance</h2>
+                    <p class="desc">
+                      Control de finanzas personales: cada usuario registra gastos e ingresos, fija presupuestos y sigue
+                      sus metas de ahorro.
+                    </p>
+                    <ul class="checks">
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Visión del mes de un vistazo</b> en el panel de resumen</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span>Gastos e ingresos <b>organizados por categorías</b></span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Presupuestos y metas de ahorro</b> con validación de datos</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="box">
+                      <h3>modelo de datos</h3>
+                      <div class="ents">
+                        <div class="ent"><b>User</b><span>cuenta</span></div>
+                        <div class="ent"><b>Category</b><span>categorías</span></div>
+                        <div class="ent"><b>Expense</b><span>gastos</span></div>
+                        <div class="ent"><b>Income</b><span>ingresos</span></div>
+                        <div class="ent"><b>Budget</b><span>presupuestos</span></div>
+                        <div class="ent"><b>SavingsGoal</b><span>ahorro</span></div>
+                      </div>
+                    </div>
+                    <div class="tags">
+                      <span class="tag">Java 21</span><span class="tag">Spring Boot 3.3</span
+                      ><span class="tag">Spring Security</span><span class="tag">Data JPA</span
+                      ><span class="tag">Validation</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ppanel off" role="tabpanel" id="pp-gestionrecetas" aria-labelledby="pt-gestionrecetas">
+                <p class="cmd" aria-hidden="true">
+                  <b>mario@sevilla</b> ~/proyectos/gestionrecetas % cat README.md<span class="cur"></span>
+                </p>
+                <div class="proj">
+                  <div>
+                    <span class="badge b">Proyecto · API REST</span>
+                    <h2>GestionRecetas</h2>
+                    <p class="desc">
+                      API REST para gestionar recetas, categorías e ingredientes, documentada con Swagger y probada con
+                      colecciones de Postman.
+                    </p>
+                    <ul class="checks">
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>CRUD completo</b> con relaciones 1:N y M:N entre recursos</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Validación personalizada</b>: una receta fácil no puede superar los 60 minutos</span>
+                      </li>
+                      <li>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
+                        ><span><b>Errores uniformes</b> con ProblemDetail (400, 404 y 409)</span>
+                      </li>
+                    </ul>
+                    <a
+                      class="btn pri"
+                      href="https://github.com/marioperezacosta-dev/GestionRecetas"
+                      target="_blank"
+                      rel="noopener"
+                      >Ver en GitHub
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M8 7h9v9" /></svg
+                    ></a>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="box">
+                      <h3>endpoints · /api/v1</h3>
+                      <div class="layers">
+                        <div class="layer"><b>GET</b><span>/recetas/{id}</span></div>
+                        <div class="layer"><b>POST</b><span>/recetas</span></div>
+                        <div class="layer"><b>PUT</b><span>/categorias/{id}</span></div>
+                        <div class="layer"><b>POST</b><span>/recetas/{id}/ingredientes</span></div>
+                        <div class="layer"><b>DELETE</b><span>/recetas/{id}</span></div>
+                      </div>
+                    </div>
+                    <div class="tags">
+                      <span class="tag">Java 25</span><span class="tag">Spring Boot 4</span
+                      ><span class="tag">Data JPA</span><span class="tag">Validation</span
+                      ><span class="tag">H2</span><span class="tag">Swagger</span
+                      ><span class="tag">Postman</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1551,7 +1671,7 @@
           </div>
         </section>
 
-        <section class="station" id="st5" data-name="Trayectoria">
+        <section class="station" id="st3" data-name="Trayectoria">
           <div class="card">
             <div class="tbar" aria-hidden="true">
               <span class="dots"><i></i><i></i><i></i></span><span class="ttl">mario@sevilla: ~/trayectoria — zsh</span
@@ -1593,7 +1713,7 @@
           </div>
         </section>
 
-        <section class="station" id="st6" data-name="Stack">
+        <section class="station" id="st4" data-name="Stack">
           <div class="card">
             <div class="tbar" aria-hidden="true">
               <span class="dots"><i></i><i></i><i></i></span><span class="ttl">mario@sevilla: ~/stack — zsh</span
@@ -1649,7 +1769,7 @@
           </div>
         </section>
 
-        <section class="station" id="st7" data-name="Contacto">
+        <section class="station" id="st5" data-name="Contacto">
           <div class="card">
             <div class="tbar" aria-hidden="true">
               <span class="dots"><i></i><i></i><i></i></span><span class="ttl">mario@sevilla: ~/contacto — zsh</span
@@ -1966,6 +2086,36 @@
         if (mq.addEventListener) mq.addEventListener("change", setMode);
         else mq.addListener(setMode);
         setMode();
+      })();
+    </script>
+
+    <script>
+      /* Pestañas de proyectos: clic y flechas izquierda/derecha */
+      (function () {
+        var tabs = [].slice.call(document.querySelectorAll(".ptab"));
+
+        function select(i, focus) {
+          tabs.forEach(function (t, k) {
+            var on = k === i;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).classList.toggle("off", !on);
+          });
+          tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+          if (focus) tabs[i].focus();
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () {
+            select(i, false);
+          });
+          t.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            select((i + d + tabs.length) % tabs.length, true);
+          });
+        });
       })();
     </script>
   </body>
