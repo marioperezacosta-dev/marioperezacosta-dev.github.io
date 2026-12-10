@@ -1330,7 +1330,7 @@
                 <img
                   src="img/perfil.webp"
                   width="517"
-                  height="998"
+                  height="999"
                   fetchpriority="high"
                   decoding="async"
                   alt="Retrato de Mario Pérez Acosta"
@@ -2036,6 +2036,8 @@
             s.style.transform =
               "translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(1) + "px) rotateY(" + ry.toFixed(2) + "deg)";
             var o = Math.max(0, 1 - ad * 0.78);
+            // En la portada (t = 0) el resto de apartados no se ve; aparecen según se avanza
+            if (i > 0) o = Math.min(o, t * 2);
             s.style.opacity = o.toFixed(3);
             s.style.visibility = ad > 1.7 ? "hidden" : "visible";
             s.style.pointerEvents = ad < 0.45 ? "auto" : "none";
