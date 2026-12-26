@@ -297,8 +297,9 @@
         transition: opacity 0.4s;
       }
       @media (max-width: 1040px) {
-        .tabs {
-          display: none;
+        .tabs a {
+          padding: 0.42rem 0.6rem;
+          font-size: 0.8rem;
         }
       }
 
@@ -1286,6 +1287,76 @@
           mask-image: linear-gradient(90deg, #000 85%, transparent);
         }
       }
+
+      .shot {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+      }
+
+      /* ---------- MÓVIL: menú inferior y botones en la primera pantalla ---------- */
+      .flat .station {
+        scroll-margin-top: 5rem;
+      }
+      @media (max-width: 760px) {
+        /* La cabecera no se queda fija: taparía las pestañas de proyectos */
+        .hud {
+          position: absolute;
+        }
+        .tabs {
+          position: fixed;
+          left: 50%;
+          bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+          transform: translateX(-50%);
+          background: var(--surface-solid);
+          box-shadow: 0 12px 30px -12px rgba(10, 14, 30, 0.5);
+        }
+        /* "Inicio" ya está en el nombre de la cabecera */
+        .tabs li:first-child {
+          display: none;
+        }
+        .tabs a {
+          display: flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 0.55rem;
+          font-size: 0.75rem;
+        }
+        .flat .station {
+          scroll-margin-top: 1rem;
+        }
+        .flat #st5 {
+          padding-bottom: 6rem;
+        }
+        .h3v {
+          gap: 0.7rem;
+        }
+        .h3fig {
+          height: clamp(170px, calc(100svh - 462px), 380px);
+        }
+        .h3side .role,
+        .h3name {
+          margin: 0.3rem 0 0;
+        }
+        /* Los botones, antes que el nombre completo: así se ven sin hacer scroll */
+        .h3side.r .row {
+          order: 4;
+        }
+        .h3name {
+          order: 5;
+        }
+        .ptabs {
+          padding-right: 2.5rem;
+        }
+        .tbar.has-tabs {
+          height: 52px;
+        }
+        .ptab {
+          scroll-margin-inline: 3rem;
+          min-height: 40px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1323,7 +1394,7 @@
               <div class="h3side l">
                 <p class="h3word" aria-hidden="true">Mario</p>
                 <p class="role">
-                  Desarrollador full stack junior. Java y Spring Boot en el backend, React y Angular en el frontend.
+                  Desarrollador full stack junior. Hago software de gestión con Java y Spring Boot, e interfaces con React y Angular.
                 </p>
               </div>
               <div class="h3fig">
@@ -1369,9 +1440,9 @@
                     usa el cliente.
                   </p>
                   <p class="desc" style="margin: 0">
-                    Base sólida en Java y Spring Boot con JPA / Hibernate, Thymeleaf y APIs REST, y experiencia práctica
-                    en frontend con React y Angular. He construido una aplicación de gestión para un negocio real y, en
-                    mis prácticas en FISEVI, un prototipo en React con datos sanitarios FHIR.
+                    He construido una <b>aplicación de gestión para un negocio real</b> y, en mis prácticas en FISEVI, un
+                    prototipo en <b>React</b> con datos sanitarios FHIR. Trabajo en sala, así que conozco la
+                    <b>hostelería desde dentro</b>.
                   </p>
                 </div>
                 <dl class="facts">
@@ -1385,7 +1456,7 @@
                   </div>
                   <div>
                     <dt>formación</dt>
-                    <dd>DAM · EQF 5</dd>
+                    <dd>DAM · hasta junio de 2027</dd>
                   </div>
                   <div>
                     <dt>inglés</dt>
@@ -1414,7 +1485,7 @@
               <div class="ptabs" role="tablist" aria-label="Proyectos">
                 <button class="ptab" type="button" role="tab" id="pt-balanceaapp" aria-controls="pp-balanceaapp" aria-selected="true">BalanceaApp</button>
                 <button class="ptab" type="button" role="tab" id="pt-hotelmanager" aria-controls="pp-hotelmanager" aria-selected="false" tabindex="-1">HotelManager</button>
-                <button class="ptab" type="button" role="tab" id="pt-probalance" aria-controls="pp-probalance" aria-selected="false" tabindex="-1">ProBalance</button>
+                <button class="ptab" type="button" role="tab" id="pt-golrank" aria-controls="pp-golrank" aria-selected="false" tabindex="-1">GolRank</button>
                 <button class="ptab" type="button" role="tab" id="pt-gestionrecetas" aria-controls="pp-gestionrecetas" aria-selected="false" tabindex="-1">GestionRecetas</button>
               </div>
               <span></span>
@@ -1471,21 +1542,21 @@
                     </div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 1rem">
-                    <div class="box">
-                      <h3>arquitectura por capas</h3>
-                      <div class="layers">
-                        <div class="layer"><b>controllers</b><span>web y API REST</span></div>
-                        <div class="layer"><b>services</b><span>lógica de negocio</span></div>
-                        <div class="layer"><b>repositories</b><span>Spring Data JPA</span></div>
-                        <div class="layer"><b>model · dto</b><span>9 entidades JPA</span></div>
-                      </div>
-                    </div>
+                    <img
+                      class="shot"
+                      src="img/balanceaapp.webp"
+                      width="1000"
+                      height="625"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Pantalla de trazabilidad de BalanceaApp: platos cocinados con el lote y la caducidad de cada ingrediente"
+                    />
                     <div class="tags">
                       <span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span
                       ><span class="tag">JPA / Hibernate</span><span class="tag">Thymeleaf</span
-                      ><span class="tag">H2</span><span class="tag">Lombok</span>
+                      ><span class="tag">Docker</span><span class="tag">JUnit / Mockito</span>
                     </div>
-                    <p class="demo-note">Demo con <b>datos de ejemplo</b>, sin registro. Activa de lunes a viernes de 8:00 a 20:00; fuera de ese horario puede tardar ~1 min en arrancar.</p>
+                    <p class="demo-note">Demo con <b>datos de ejemplo</b>, sin registro. Interfaz inspirada en los programas de gestión clásicos. De lunes a viernes de 8:00 a 20:00 responde al momento; fuera de ese horario tarda hasta 2 min en arrancar.</p>
                   </div>
                 </div>
               </div>
@@ -1540,88 +1611,72 @@
                     </div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 1rem">
-                    <div class="box">
-                      <h3>roles</h3>
-                      <div class="roles">
-                        <div class="rolec">
-                          <b>Cliente</b>
-                          <ul>
-                            <li>Registro y login</li>
-                            <li>Reservar habitación</li>
-                            <li>Servicios extra</li>
-                            <li>Cancelar y PDF</li>
-                          </ul>
-                        </div>
-                        <div class="rolec">
-                          <b>Administrador</b>
-                          <ul>
-                            <li>Clientes</li>
-                            <li>Habitaciones</li>
-                            <li>Reservas y estados</li>
-                            <li>Servicios y planes</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
+                    <img
+                      class="shot"
+                      src="img/hotelmanager.webp"
+                      width="1000"
+                      height="625"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Portada de Hospedium, la web de reservas de HotelManager"
+                    />
                     <div class="tags">
                       <span class="tag">Java 21</span><span class="tag">Spring Boot 4</span
                       ><span class="tag">Spring Security</span><span class="tag">JPA</span
                       ><span class="tag">Thymeleaf</span><span class="tag">H2</span>
                     </div>
-                    <p class="demo-note">Demo: <b>admin / admin</b> · <b>user / user</b>. Activa de lunes a viernes de 8:00 a 20:00; fuera de ese horario puede tardar ~1 min en arrancar.</p>
+                    <p class="demo-note">Demo: <b>admin / admin</b> · <b>user / user</b>. De lunes a viernes de 8:00 a 20:00 responde al momento; fuera de ese horario tarda hasta 2 min en arrancar.</p>
                   </div>
                 </div>
               </div>
-              <div class="ppanel off" role="tabpanel" id="pp-probalance" aria-labelledby="pt-probalance">
+              <div class="ppanel off" role="tabpanel" id="pp-golrank" aria-labelledby="pt-golrank">
                 <p class="cmd" aria-hidden="true">
-                  <b>mario@sevilla</b> ~/proyectos/probalance % cat README.md<span class="cur"></span>
+                  <b>mario@sevilla</b> ~/proyectos/golrank % cat README.md<span class="cur"></span>
                 </p>
                 <div class="proj">
                   <div>
-                    <span class="badge a">Proyecto en equipo · Finanzas personales</span>
-                    <h2>ProBalance</h2>
+                    <span class="badge a">Frontend en Angular · En desarrollo</span>
+                    <h2>GolRank</h2>
                     <p class="desc">
-                      Control de finanzas personales: cada usuario registra gastos e ingresos, fija presupuestos y sigue
-                      sus metas de ahorro.
+                      Fútbol amateur con rangos: cada jugador busca partidos, suma puntos y sube en la clasificación.
                     </p>
                     <ul class="checks">
                       <li>
                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                           <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                        ><span><b>Visión del mes de un vistazo</b> en el panel de resumen</span>
+                        ><span><b>Dos áreas</b>: la del jugador y un panel de administración</span>
                       </li>
                       <li>
                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                           <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                        ><span>Gastos e ingresos <b>organizados por categorías</b></span>
+                        ><span><b>Ranking, perfil y partidos</b> con pantallas adaptadas a móvil</span>
                       </li>
                       <li>
                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                           <path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg
-                        ><span><b>Presupuestos y metas de ahorro</b> con validación de datos</span>
+                        ><span><b>Gestión de usuarios y partidos</b> con modales y estado en signals</span>
                       </li>
                     </ul>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 1rem">
-                    <div class="box">
-                      <h3>modelo de datos</h3>
-                      <div class="ents">
-                        <div class="ent"><b>User</b><span>cuenta</span></div>
-                        <div class="ent"><b>Category</b><span>categorías</span></div>
-                        <div class="ent"><b>Expense</b><span>gastos</span></div>
-                        <div class="ent"><b>Income</b><span>ingresos</span></div>
-                        <div class="ent"><b>Budget</b><span>presupuestos</span></div>
-                        <div class="ent"><b>SavingsGoal</b><span>ahorro</span></div>
-                      </div>
-                    </div>
+                    <img
+                      class="shot"
+                      src="img/golrank.webp"
+                      width="1000"
+                      height="625"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Pantalla de ranking de GolRank con el podio, la clasificación y el rango del jugador"
+                    />
                     <div class="tags">
-                      <span class="tag">Java 21</span><span class="tag">Spring Boot 3.3</span
-                      ><span class="tag">Spring Security</span><span class="tag">Data JPA</span
-                      ><span class="tag">Validation</span>
+                      <span class="tag">Angular 22</span><span class="tag">TypeScript</span
+                      ><span class="tag">Signals</span><span class="tag">Bootstrap</span>
                     </div>
+                    <p class="demo-note">Interfaz con <b>datos de ejemplo</b>; la conexión con la API está en curso.</p>
                   </div>
                 </div>
               </div>
+
               <div class="ppanel off" role="tabpanel" id="pp-gestionrecetas" aria-labelledby="pt-gestionrecetas">
                 <p class="cmd" aria-hidden="true">
                   <b>mario@sevilla</b> ~/proyectos/gestionrecetas % cat README.md<span class="cur"></span>
@@ -1695,11 +1750,11 @@
               <p class="cmd" aria-hidden="true">
                 <b>mario@sevilla</b> ~/trayectoria % git log --reverse<span class="cur"></span>
               </p>
-              <p class="kicker"><i></i>06 · trayectoria</p>
+              <p class="kicker"><i></i>04 · trayectoria</p>
               <h2>Experiencia y formación</h2>
               <div class="path">
                 <div class="step">
-                  <span class="when">2025 – 2026</span>
+                  <span class="when">2025 – 2027</span>
                   <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
                   <p class="org">Salesianos de San Pedro</p>
                   <p>POO, bases de datos, móvil, interfaces, ERP / CRM y Git.</p>
@@ -1735,7 +1790,7 @@
             </div>
             <div class="tbody">
               <p class="cmd" aria-hidden="true"><b>mario@sevilla</b> ~/stack % ls -R stack/<span class="cur"></span></p>
-              <p class="kicker"><i></i>07 · stack</p>
+              <p class="kicker"><i></i>05 · stack</p>
               <h2>Con qué trabajo</h2>
               <div class="stack">
                 <div class="sbox">
@@ -1795,7 +1850,7 @@
               </p>
               <div class="contact">
                 <div>
-                  <p class="kicker"><i></i>08 · contacto</p>
+                  <p class="kicker"><i></i>06 · contacto</p>
                   <h2>¿Hablamos?</h2>
                   <p class="desc" style="margin-bottom: 1.6rem">
                     Busco mi primer puesto como desarrollador, en presencial, híbrido o remoto. Si tienes una
@@ -2101,6 +2156,21 @@
         });
         if (mq.addEventListener) mq.addEventListener("change", setMode);
         else mq.addListener(setMode);
+        /* En modo plano no hay carrusel: la sección visible marca la pestaña activa */
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (es) {
+              if (!flat) return;
+              es.forEach(function (e) {
+                if (e.isIntersecting) setActive(st.indexOf(e.target));
+              });
+            },
+            { rootMargin: "-45% 0px -50% 0px" },
+          );
+          st.forEach(function (s) {
+            io.observe(s);
+          });
+        }
         setMode();
       })();
     </script>
