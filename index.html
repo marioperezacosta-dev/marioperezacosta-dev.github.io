@@ -776,6 +776,15 @@
         line-height: 1.45;
       }
 
+      .step .tags {
+        margin-top: 0.8rem;
+      }
+      .step .tag {
+        font-size: 0.74rem;
+        padding: 0.2rem 0.55rem;
+        background: var(--surface-solid);
+      }
+
       /* stack */
       .stack {
         display: grid;
@@ -1542,15 +1551,18 @@
                     </div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 1rem">
-                    <img
+                    <video
                       class="shot"
-                      src="img/balanceaapp.webp"
-                      width="1000"
-                      height="625"
-                      loading="lazy"
-                      decoding="async"
-                      alt="Pantalla de trazabilidad de BalanceaApp: platos cocinados con el lote y la caducidad de cada ingrediente"
-                    />
+                      src="img/balanceaapp.mp4"
+                      poster="img/balanceaapp.webp"
+                      width="1200"
+                      height="750"
+                      controls
+                      muted
+                      playsinline
+                      preload="none"
+                      aria-label="Vídeo de BalanceaApp: al sacar 10 kg de pollo, la app descuenta primero el lote que caduca antes; después muestra qué platos llevan ese lote"
+                    ></video>
                     <div class="tags">
                       <span class="tag">Java 17</span><span class="tag">Spring Boot 3.5</span
                       ><span class="tag">JPA / Hibernate</span><span class="tag">Thymeleaf</span
@@ -1757,19 +1769,22 @@
                   <span class="when">2025 – 2027</span>
                   <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
                   <p class="org">Salesianos de San Pedro</p>
-                  <p>POO, bases de datos, móvil, interfaces, ERP / CRM y Git.</p>
+                  <p>POO, bases de datos, móvil, interfaces y ERP / CRM.</p>
+                  <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">Python</span><span class="tag">Git</span></div>
                 </div>
                 <div class="step">
                   <span class="when">10/2025 – 03/2026</span>
                   <h3>Cursos online</h3>
                   <p class="org">Formación complementaria</p>
-                  <p>Spring Boot, React, TypeScript, JavaScript, PostgreSQL, SQL y Scrum.</p>
+                  <p>Backend, frontend, bases de datos y metodología.</p>
+                  <div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Scrum</span></div>
                 </div>
                 <div class="step">
                   <span class="when">02/2026 – 03/2026</span>
                   <h3>Prácticas de desarrollo</h3>
                   <p class="org">FISEVI, Sevilla</p>
-                  <p>Prototipo en React para visualizar datos sanitarios FHIR, en equipo con Git.</p>
+                  <p>Prototipo web para visualizar <b>datos sanitarios</b>, en equipo.</p>
+                  <div class="tags"><span class="tag">React</span><span class="tag">FHIR</span><span class="tag">Git</span></div>
                 </div>
                 <div class="step">
                   <span class="when">desde 04/2026</span>
@@ -2181,6 +2196,10 @@
         var tabs = [].slice.call(document.querySelectorAll(".ptab"));
 
         function select(i, focus) {
+          /* Al cambiar de proyecto, el vídeo no debe seguir en marcha oculto */
+          document.querySelectorAll(".ppanel video").forEach(function (v) {
+            v.pause();
+          });
           tabs.forEach(function (t, k) {
             var on = k === i;
             t.setAttribute("aria-selected", on ? "true" : "false");
